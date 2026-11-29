@@ -1,0 +1,191 @@
+# vimxel 1
+current 0
+sheet Budget 2026
+cursor 7 4 1 1
+freeze 1 1
+width 0 14
+width 1 13
+width 2 13
+width 3 13
+width 4 13
+width 5 9
+cell A1 Category
+style A1 8 5 1 0
+cell B1 Jan
+style B1 8 5 1 0
+cell C1 Feb
+style C1 8 5 1 0
+cell D1 Mar
+style D1 8 5 1 0
+cell E1 Q1 total
+style E1 8 5 1 0
+cell F1 Share
+style F1 8 5 1 0
+cell A2 Rent
+cell B2 1200
+cell C2 1200
+cell D2 1200
+cell E2 =SUM(B2:D2)
+cell F2 =E2/$E$8
+cell A3 Groceries
+cell B3 412.8
+cell C3 389.15
+cell D3 431.6
+cell E3 =SUM(B3:D3)
+cell F3 =E3/$E$8
+cell A4 Utilities
+cell B4 145
+cell C4 162.4
+cell D4 139.9
+cell E4 =SUM(B4:D4)
+cell F4 =E4/$E$8
+cell A5 Transport
+cell B5 89
+cell C5 112.5
+cell D5 95
+cell E5 =SUM(B5:D5)
+cell F5 =E5/$E$8
+cell A6 Leisure
+cell B6 210
+cell C6 95.3
+cell D6 180
+cell E6 =SUM(B6:D6)
+cell F6 =E6/$E$8
+cell A7 Savings
+cell B7 500
+cell C7 500
+cell D7 650
+cell E7 =SUM(B7:D7)
+cell F7 =E7/$E$8
+cell A8 Total
+cell B8 =SUM(B2:B7)
+cell C8 =SUM(C2:C7)
+cell D8 =SUM(D2:D7)
+cell E8 =SUM(E2:E7)
+cell F8 =SUM(F2:F7)
+style A8 0 0 5 0
+style B8 0 0 5 0
+style C8 0 0 5 0
+style D8 0 0 5 0
+style E8 0 0 5 0
+style F8 0 0 5 0
+cell A10 Income
+cell B10 3000
+cell C10 3000
+cell D10 2600
+cell E10 =SUM(B10:D10)
+cell A11 Balance
+cell B11 =B10-B8
+style B11 0 0 1 2
+cell C11 =C10-C8
+style C11 0 0 1 2
+cell D11 =D10-D8
+style D11 0 0 1 2
+cell E11 =E10-E8
+style E11 0 0 1 2
+cell A12 Status
+cell B12 =IF(B11<0,"over budget","ok")
+cell C12 =IF(C11<0,"over budget","ok")
+cell D12 =IF(D11<0,"over budget","ok")
+fmt B2 #,##0.00 €
+fmt C2 #,##0.00 €
+fmt D2 #,##0.00 €
+fmt E2 #,##0.00 €
+fmt B3 #,##0.00 €
+fmt C3 #,##0.00 €
+fmt D3 #,##0.00 €
+fmt E3 #,##0.00 €
+fmt B4 #,##0.00 €
+fmt C4 #,##0.00 €
+fmt D4 #,##0.00 €
+fmt E4 #,##0.00 €
+fmt B5 #,##0.00 €
+fmt C5 #,##0.00 €
+fmt D5 #,##0.00 €
+fmt E5 #,##0.00 €
+fmt B6 #,##0.00 €
+fmt C6 #,##0.00 €
+fmt D6 #,##0.00 €
+fmt E6 #,##0.00 €
+fmt B7 #,##0.00 €
+fmt C7 #,##0.00 €
+fmt D7 #,##0.00 €
+fmt E7 #,##0.00 €
+fmt B8 #,##0.00 €
+fmt C8 #,##0.00 €
+fmt D8 #,##0.00 €
+fmt E8 #,##0.00 €
+fmt B9 #,##0.00 €
+fmt C9 #,##0.00 €
+fmt D9 #,##0.00 €
+fmt E9 #,##0.00 €
+fmt B10 #,##0.00 €
+fmt C10 #,##0.00 €
+fmt D10 #,##0.00 €
+fmt E10 #,##0.00 €
+fmt B11 #,##0.00 €
+fmt C11 #,##0.00 €
+fmt D11 #,##0.00 €
+fmt E11 #,##0.00 €
+fmt F2 0.0%
+fmt F3 0.0%
+fmt F4 0.0%
+fmt F5 0.0%
+fmt F6 0.0%
+fmt F7 0.0%
+fmt F8 0.0%
+style A10 6 0 0 0
+style A11 6 0 1 0
+sheet Trips
+cursor 0 0 0 0
+width 0 12
+width 1 17
+width 3 11
+cell A1 Date
+style A1 8 5 1 0
+cell B1 Destination
+style B1 8 5 1 0
+cell C1 km
+style C1 8 5 1 0
+cell D1 Cost
+style D1 8 5 1 0
+cell A2 2026-03-14
+fmt A2 date:%d.%m.%Y
+cell B2 Hamburg
+cell C2 290
+cell D2 =C2*$B$8
+fmt D2 #,##0.00 €
+cell A3 2026-04-02
+fmt A3 date:%d.%m.%Y
+cell B3 Leipzig
+cell C3 380
+cell D3 =C3*$B$8
+fmt D3 #,##0.00 €
+cell A4 2026-05-23
+fmt A4 date:%d.%m.%Y
+cell B4 Munich
+cell C4 585
+cell D4 =C4*$B$8
+fmt D4 #,##0.00 €
+cell A5 2026-06-11
+fmt A5 date:%d.%m.%Y
+cell B5 Cologne
+cell C5 475
+cell D5 =C5*$B$8
+fmt D5 #,##0.00 €
+cell A7 Total
+cell C7 =SUM(C2:C5)
+cell D7 =SUM(D2:D5)
+fmt D7 #,##0.00 €
+style A7 0 0 1 0
+style D7 0 0 1 0
+cell A8 per km
+cell B8 0.30
+fmt B8 #,##0.00 €
+cell A10 Next trip
+cell B10 =MIN(A2:A5)+300
+fmt B10 date:%a %d.%m.%Y
+sheet Notes
+cursor 0 0 0 0
+cell A1 vimxel stores everything in plain text: tabs, formulas, formats, styles and widths.
+cell A2 Open this file with:  ./vimxel examples/budget.vxl      press F1 for help
