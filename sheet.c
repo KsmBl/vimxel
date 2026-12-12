@@ -656,6 +656,7 @@ int is_xlsx_path(const char *path) {
 
 int wb_save(Workbook *w, const char *path, char *err, size_t errlen) {
     if (is_xlsx_path(path)) return xlsx_save(w, path, err, errlen);
+    if (is_ods_path(path)) return ods_save(w, path, err, errlen);
     char *data;
     if (is_csv_path(path)) {
         size_t n = strlen(path);
@@ -673,8 +674,36 @@ int wb_save(Workbook *w, const char *path, char *err, size_t errlen) {
     return 1;
 }
 
+/* Imported column widths come from proportional fonts: widen columns whose formatted
+   numbers and dates would otherwise show as ### in a terminal. */
+static void fit_numbers(Workbook *w) {
+    for (int i = 0; w && i < w->n; i++) {
+        Sheet *s = w->sheets[i];
+        for (int r = 0; r < s->nrows; r++)
+            for (int c = 0; c < s->rows[r].n; c++) {
+                Cell *x = &s->rows[r].c[c];
+                const char *f = x->text ? cell_fmt(x) : NULL;
+                if (!f) continue;
+                const Value *v = eval_cell(s, r, c);
+                if (v->type != V_NUM) continue;
+                char buf[256];
+                int al, need = 1;
+                format_value(v, f, 200, buf, sizeof buf, &al);
+                for (const char *p = buf; *p; p++) if (((unsigned char)*p & 0xC0) != 0x80) need++;
+                if (need > col_width(s, c) && need <= 40) set_col_width(s, c, need);
+            }
+    }
+}
+
 Workbook *wb_load(const char *path, char *err, size_t errlen) {
-    if (is_xlsx_path(path)) return xlsx_load(path, err, errlen);
+    if (is_xlsx_path(path) || is_ods_path(path)) {
+        Workbook *w = is_xlsx_path(path) ? xlsx_load(path, err, errlen) : ods_load(path, err, errlen);
+        Workbook *saved = wb;
+        wb = w;                       /* formulas resolve tab names through the global workbook */
+        fit_numbers(w);
+        wb = saved;
+        return w;
+    }
     char *data = read_file(path, NULL, err, errlen);
     if (!data) return NULL;
     Workbook *w;

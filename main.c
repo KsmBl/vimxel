@@ -1308,7 +1308,7 @@ static const char *help_lines[] = {
     "        ^d  fill down     ^r  fill right    S  series (1,2.. Jan.. Mon.. Item 1.. dates)",
     "TABS    gt gT  next/prev  3gt  tab 3   :tabnew [name]  :tabclose  :tabname x  :tabmove N",
     "SEARCH  /text ?text  n N             :s/old/new/   replace in sheet/selection",
-    "FILES   :w [file]  :saveas f  :e file  :q  :q!  :wq  ZZ ZQ    .vxl .xlsx .csv .tsv",
+    "FILES   :w [file]  :saveas f  :e file  :q  :q!  :wq  ZZ ZQ    .vxl .ods .xlsx .csv .tsv",
     "OTHER   :B12  :Sheet2!A1  goto    :width N    :sort  :sort!  (by cursor column)",
     "        :freeze (rows above / cols left of cursor)  :freeze 1  :unfreeze",
     "",
@@ -2205,7 +2205,7 @@ static int g_argc;
 static char **g_argv;
 
 static void usage(void) {
-    puts("usage: vimxel [file.vxl | file.xlsx | file.csv]\n\n"
+    puts("usage: vimxel [file.vxl | file.ods | file.xlsx | file.csv]\n\n"
          "A vim-flavoured terminal spreadsheet. Press F1 or type :help inside.\n"
          "Config: ~/.config/vimxel/vimxelrc or ~/.vimxelrc");
 }

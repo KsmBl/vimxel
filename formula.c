@@ -223,12 +223,7 @@ int parse_date_literal(const char *s, double *serial, const char **style) {
 
 /* ---------- number formats ---------- */
 
-typedef struct {
-    int kind;                  /* 1 numeric, 2 date */
-    char prefix[24], suffix[24];
-    int dec, thou, pct;
-    const char *strf;
-} Fmt;
+typedef FmtInfo Fmt;
 
 const char *fmt_normalize(const char *f) {
     if (!f || !*f || !strcasecmp(f, "general") || !strcasecmp(f, "none")) return NULL;
@@ -264,6 +259,10 @@ static int fmt_parse(const char *f, Fmt *x) {
     if (x->dec > 15) x->dec = 15;
     x->kind = 1;
     return 1;
+}
+
+int fmt_info(const char *f, FmtInfo *fi) {
+    return fmt_parse(fmt_normalize(f), fi);
 }
 
 int fmt_valid(const char *f) {
@@ -563,6 +562,71 @@ char *rewrite_refs(const char *f, RefFn fn, void *ctx) {
             continue;
         }
         buf_putc(&b, f[i++]);
+    }
+    return buf_take(&b);
+}
+
+/* ---------- OpenDocument formula syntax ---------- */
+
+static void odf_ref(Buf *b, const RefTok *t, int with_sheet) {
+    char cn[8];
+    if (with_sheet && t->has_sheet) {
+        const char *n = t->sheet;
+        int q = !*n || isdigit((unsigned char)n[0]);
+        for (const char *p = n; *p; p++) if (!isalnum((unsigned char)*p) && *p != '_') q = 1;
+        buf_putc(b, '$');
+        if (q) {
+            buf_putc(b, '\'');
+            for (const char *p = n; *p; p++) { if (*p == '\'') buf_putc(b, '\''); buf_putc(b, *p); }
+            buf_putc(b, '\'');
+        } else buf_puts(b, n);
+    }
+    buf_putc(b, '.');
+    col_name(t->col, cn);
+    if (t->absc) buf_putc(b, '$');
+    buf_puts(b, cn);
+    if (t->absr) buf_putc(b, '$');
+    buf_printf(b, "%d", t->row + 1);
+}
+
+/* "=SUM(A1:A3,Data!B2)" -> "of:=SUM([.A1:.A3];[$Data.B2])" */
+char *formula_to_odf(const char *f) {
+    Buf b = {0};
+    buf_puts(&b, "of:=");
+    int i = f[0] == '=' ? 1 : 0;
+    while (f[i]) {
+        char ch = f[i];
+        if (ch == '"') {
+            buf_putc(&b, f[i++]);
+            while (f[i]) {
+                if (f[i] == '"') {
+                    if (f[i + 1] == '"') { buf_putn(&b, "\"\"", 2); i += 2; continue; }
+                    break;
+                }
+                buf_putc(&b, f[i++]);
+            }
+            if (f[i]) buf_putc(&b, f[i++]);
+            continue;
+        }
+        int prev_ident = i > 0 && ident_char(f[i - 1]);
+        if (!prev_ident && (ch == '\'' || ch == '$' || ch == '_' || isalpha((unsigned char)ch))) {
+            RefTok a, bt;
+            int n = scan_ref_full(f + i, &a);
+            if (n > 0) {
+                int j = i + n, m = 0;
+                if (f[j] == ':') m = scan_ref_plain(f + j + 1, &bt);
+                buf_putc(&b, '[');
+                odf_ref(&b, &a, 1);
+                if (m) { bt.has_sheet = 0; buf_putc(&b, ':'); odf_ref(&b, &bt, 0); }
+                buf_putc(&b, ']');
+                i = j + (m ? 1 + m : 0);
+                continue;
+            }
+            while (f[i] && (ident_char(f[i]) || f[i] == '$')) buf_putc(&b, f[i++]);
+            continue;
+        }
+        buf_putc(&b, ch == ',' ? ';' : ch);
+        i++;
     }
     return buf_take(&b);
 }

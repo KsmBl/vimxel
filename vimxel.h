@@ -119,6 +119,14 @@ int value_cmp(const Value *a, const Value *b);
 /* number formats: "0.00", "#,##0", "0%", "#,##0.00 €", "$#,##0.00", "date",
    "date:%d.%m.%Y", "time", "datetime", aliases "%", "€", "$", ",", "general" */
 int fmt_valid(const char *fmt);
+
+typedef struct {
+    int kind;                  /* 1 numeric, 2 date/time */
+    char prefix[24], suffix[24];
+    int dec, thou, pct;
+    const char *strf;          /* kind 2: strftime pattern */
+} FmtInfo;
+int fmt_info(const char *fmt, FmtInfo *fi);   /* 0 for general or an invalid spec */
 const char *fmt_normalize(const char *fmt);   /* expands aliases; NULL for general */
 const char *cell_fmt(const Cell *c);           /* explicit or automatic (typed dates) */
 int fmt_to_excel(const char *fmt, int neg, char *out, size_t sz);
@@ -144,10 +152,17 @@ typedef struct {
 typedef int (*RefFn)(void *ctx, RefTok *a, RefTok *b);
 char *rewrite_refs(const char *formula, RefFn fn, void *ctx);
 char *shift_formula(const char *text, int dr, int dc);
+char *formula_to_odf(const char *formula);    /* "=A1+B2" -> "of:=[.A1]+[.B2]" */
 
 /* ---------- xlsx (xlsx.c) ---------- */
 
 Workbook *xlsx_load(const char *path, char *err, size_t errlen);
 int xlsx_save(Workbook *w, const char *path, char *err, size_t errlen);
+
+/* ---------- OpenDocument spreadsheet (ods.c) ---------- */
+
+int is_ods_path(const char *path);             /* .ods (also accepts .osd) */
+Workbook *ods_load(const char *path, char *err, size_t errlen);
+int ods_save(Workbook *w, const char *path, char *err, size_t errlen);
 
 #endif

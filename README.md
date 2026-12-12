@@ -1,7 +1,7 @@
 # vimxel
 
 A small terminal spreadsheet in C (ncurses + zlib) with vim keybindings, formulas, tabs,
-number formats, styles, mouse support and `.xlsx` import/export.
+number formats, styles, mouse support and `.ods` / `.xlsx` import/export.
 
 ![Budget overview with formats, styles, frozen header and tabs](screenshots/overview.png)
 
@@ -21,7 +21,7 @@ Requirements: a C compiler, `make`, ncurses (wide-character version) and zlib.
 # Fedora:        sudo dnf install gcc make ncurses-devel zlib-devel
 make
 ./vimxel examples/budget.vxl     # try the demo workbook
-./vimxel mydata.xlsx             # or any .vxl / .xlsx / .csv / .tsv file
+./vimxel mydata.ods              # or any .vxl / .ods / .xlsx / .csv / .tsv file
 sudo make install                # optional, installs to /usr/local/bin
 ```
 
@@ -99,6 +99,11 @@ A leading `'` forces text: `'0042`.
 ## Files
 
 - `.vxl` (native): plain text that keeps everything (tabs, formulas, formats, styles, widths, freeze panes).
+- `.ods`: reads and writes LibreOffice / OpenOffice spreadsheets with tabs, formulas (plus cached
+  values, so other programs show results right away), number formats including red negatives, bold/italic/underline,
+  font and fill colors, column widths, freeze panes and the active tab. No LibreOffice installation is
+  needed. `.osd` is accepted as an alias. Charts, comments, merged cells, borders and conditional
+  formatting are not supported and are dropped when you save.
 - `.xlsx`: reads and writes Excel workbooks with tabs, formulas (plus cached values), number formats,
   bold/italic/underline, font and fill colors, column widths and freeze panes. Colors are mapped to
   the 8 terminal colors. Charts, borders, merged cells and conditional formatting are not supported
