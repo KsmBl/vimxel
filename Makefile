@@ -14,9 +14,15 @@ vimxel: $(OBJS)
 	$(CC) $(CFLAGS) $(NCURSES_CFLAGS) -std=c11 -c $<
 
 install: vimxel
-	install -Dm755 vimxel $(DESTDIR)$(PREFIX)/bin/vimxel
+	mkdir -p $(DESTDIR)$(PREFIX)/bin $(DESTDIR)$(PREFIX)/share/doc/vimxel
+	install -m 755 vimxel $(DESTDIR)$(PREFIX)/bin/vimxel
+	install -m 644 README.md examples/budget.vxl $(DESTDIR)$(PREFIX)/share/doc/vimxel/
+
+uninstall:
+	rm -f $(DESTDIR)$(PREFIX)/bin/vimxel
+	rm -rf $(DESTDIR)$(PREFIX)/share/doc/vimxel
 
 clean:
 	rm -f vimxel $(OBJS)
 
-.PHONY: install clean
+.PHONY: install uninstall clean

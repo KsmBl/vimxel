@@ -11,9 +11,21 @@ number formats, styles, mouse support and `.ods` / `.xlsx` import/export.
 
 ![Second tab with dates and currency](screenshots/tabs.png)
 
-## Build
+## Install
 
-Requirements: a C compiler, `make`, ncurses (wide-character version) and zlib.
+```sh
+git clone https://github.com/KsmBl/vimxel.git
+cd vimxel
+./install.sh            # installs to /usr/local (asks for sudo)
+./install.sh --user     # or: installs to ~/.local, no root needed
+```
+
+The installer checks for a C compiler, `make`, ncurses (wide-character) and zlib, and offers to
+install missing ones with your package manager (apt, pacman, dnf, zypper, apk, xbps or Homebrew;
+`--deps` does it without asking). It warns if the install folder is not in your `PATH`.
+Remove vimxel with `./install.sh --uninstall` (add `--user` or `--prefix DIR` if you used them).
+
+To build by hand instead:
 
 ```sh
 # Debian/Ubuntu: sudo apt install build-essential libncurses-dev zlib1g-dev
@@ -22,7 +34,6 @@ Requirements: a C compiler, `make`, ncurses (wide-character version) and zlib.
 make
 ./vimxel examples/budget.vxl     # try the demo workbook
 ./vimxel mydata.ods              # or any .vxl / .ods / .xlsx / .csv / .tsv file
-sudo make install                # optional, installs to /usr/local/bin
 ```
 
 Press `F1` or type `:help` inside the program for the key reference (scroll with `j`/`k`).
